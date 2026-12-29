@@ -5,7 +5,6 @@
       "name": "BR Korea",
       "location": "Yangjae, Seoul",
       "period": "2022.12 ~ Present",
-      "duration": "3 yrs 1 mo",
       "department": "Platform Planning Team",
       "position": "Team Leader",
       "info": {
@@ -14,6 +13,18 @@
         "employees": "~1,700"
       },
       "projects": [
+        {
+          "id": "br-current",
+          "title": "Key Initiatives",
+          "period": "Ongoing",
+          "tasks": [
+            "Dunkin App Build TFT",
+            "Dunkin Kiosk Build TFT",
+            "New BR 3.0 TFT",
+            "BR CRM TFT"
+          ],
+          "images": []
+        },
         {
           "id": "br-app",
           "title": "Baskin Robbins App — Build & Launch",

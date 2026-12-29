@@ -5,7 +5,6 @@
       "name": "비알코리아",
       "location": "서울 양재",
       "period": "2022.12 ~ 재직중",
-      "duration": "3년 1개월",
       "department": "플랫폼 기획팀",
       "position": "팀장",
       "info": {
@@ -14,6 +13,18 @@
         "employees": "약 1,700명"
       },
       "projects": [
+        {
+          "id": "br-current",
+          "title": "주요 추진 과제",
+          "period": "진행 중",
+          "tasks": [
+            "던킨 앱 구축 TFT",
+            "던킨 키오스크 구축 TFT",
+            "New BR 3.0 TFT",
+            "BR CRM TFT"
+          ],
+          "images": []
+        },
         {
           "id": "br-app",
           "title": "배스킨라빈스 앱 구축",

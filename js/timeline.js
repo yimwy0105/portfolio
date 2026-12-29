@@ -102,6 +102,17 @@ function renderTimeline(root, data) {
   bindImageClicks(root);
 }
 
+// 재직 중인 회사(duration 미기재)는 시작월부터 이번 달까지의 기간을 자동 계산
+function tenureSince(period, now = new Date()) {
+  const [, year, month] = period.match(/(\d{4})\.(\d{2})/);
+  const total = (now.getFullYear() - year) * 12 + (now.getMonth() + 1 - month);
+  const y = Math.floor(total / 12);
+  const m = total % 12;
+  return getCurrentLang() === "ko"
+    ? [y && `${y}년`, m && `${m}개월`].filter(Boolean).join(" ")
+    : [y && `${y} yr${y > 1 ? "s" : ""}`, m && `${m} mo`].filter(Boolean).join(" ");
+}
+
 function renderCompany(company) {
   const info = company.info || {};
   const infoLines = [
@@ -121,7 +132,7 @@ function renderCompany(company) {
           <p class="timeline__company-sub">
             <span>${escapeHTML(company.period)}</span>
             <span class="dot-sep">·</span>
-            <span>${escapeHTML(company.duration)}</span>
+            <span>${escapeHTML(company.duration || tenureSince(company.period))}</span>
             ${company.position ? `<span class="dot-sep">·</span><span>${escapeHTML(company.position)}</span>` : ""}
             ${company.department ? `<span class="dot-sep">·</span><span>${escapeHTML(company.department)}</span>` : ""}
           </p>
